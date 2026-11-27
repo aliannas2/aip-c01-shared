@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice for the AIP-C01 exam with 136 questions and answer explanations.">
+  <meta name="theme-color" content="#142032">
+  <title>AIP-C01 Practice Exam</title>
+  <link rel="stylesheet" href="./styles.css">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <script defer src="./share-loader.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h3l2-5 3 10 2-5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><strong>AIP-C01</strong><span class="brand-name">Practice Exam</span></div>
+      </div>
+      <a class="guide-link" href="https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html" target="_blank" rel="noopener noreferrer">AWS exam guide<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </header>
+  <div class="layout">
+    <main id="workspace" class="workspace">
+      <div class="exam">
+        <section id="share-panel" class="question-card start-card" aria-labelledby="share-title">
+          <h1 id="share-title">AIP-C01 practice exam</h1>
+          <p id="share-message" role="status">Open the complete invitation link to start.</p>
+        </section>
+        <section id="start-view" class="question-card start-card" hidden aria-labelledby="start-title">
+          <h1 id="start-title" tabindex="-1">Start a timed practice session</h1>
+          <p>AWS gives you 75 questions in 180 minutes. Every practice set uses that pace of 2 minutes 24 seconds per question.</p>
+          <form id="session-form" class="session-controls">
+            <label for="mode">Question set</label>
+            <div class="select-wrap">
+              <select id="mode">
+                <option value="quick">Quick quiz (10 questions)</option>
+                <option value="mock">Exam-length mock (75 questions)</option>
+                <option value="full">Full bank (136 questions)</option>
+                <option value="part1">Part 1 (questions 1–50)</option>
+                <option value="part2">Part 2 (questions 51–100)</option>
+                <option value="part3">Part 3 (questions 101–136)</option>
+              </select>
+            </div>
+            <p id="session-limit" class="session-limit" aria-live="polite"></p>
+            <p class="timer-note">The clock starts when you start the session and keeps running during feedback and reloads.</p>
+            <div class="results-actions">
+              <button id="start-button" class="button button-primary" type="submit">Start session</button>
+              <button id="cancel-start" class="button button-secondary" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+        </section>
+        <p id="timer-warning" class="sr-only" role="status"></p>
+        <div id="quiz-view" hidden>
+          <div class="exam-topline">
+            <span id="position" class="position" tabindex="-1"></span>
+            <span id="source-number" class="source-number"></span>
+            <div id="clock" class="clock" hidden><span>Time left</span> <span id="countdown" role="timer" aria-label="Time remaining"></span></div>
+          </div>
+          <article class="question-card">
+            <div id="question-context" class="question-context"></div>
+            <h1 id="question-title" class="question-title"></h1>
+            <form id="answer-form">
+              <fieldset id="answer-fieldset">
+                <legend id="instructions">Select one answer</legend>
+                <div id="choices" class="choices"></div>
+              </fieldset>
+              <section id="feedback" class="feedback" hidden aria-labelledby="feedback-title">
+                <h2 id="feedback-title" tabindex="-1"></h2>
+                <p id="answer-key" class="answer-key"></p>
+                <p id="explanation"></p>
+                <p class="source-note">Answer key from the supplied ExamTopics question bank.</p>
+              </section>
+              <div class="question-actions">
+                <button id="back" class="button button-secondary" type="button">Previous</button>
+                <p id="selection-status" class="selection-status" aria-live="polite"></p>
+                <button id="next" class="button button-primary" type="submit" disabled>Next</button>
+              </div>
+            </form>
+          </article>
+        </div>
+        <section id="results" class="question-card results" hidden aria-labelledby="results-title">
+          <p id="results-set" class="position"></p>
+          <h1 id="results-title" tabindex="-1">Practice complete</h1>
+          <p id="score" class="score"></p>
+          <p id="score-detail"></p>
+          <div class="results-actions">
+            <button id="retry" class="button button-primary" type="button">Retry missed questions</button>
+            <button id="review" class="button button-secondary" type="button">Review answers</button>
+          </div>
+        </section>
+        <noscript><p>Enable JavaScript to take the practice quiz.</p></noscript>
+      </div>
+    </main>
+    <aside class="rail" aria-label="Practice session">
+      <div class="rail-inner">
+        <div class="rail-heading">
+          <p class="certification">AWS Certified</p>
+          <p class="certification-name">Generative AI Developer <span>– Professional</span></p>
+        </div>
+        <div id="session-tools" class="rail-actions" hidden>
+          <button id="new-session" class="button button-secondary session-button" type="button">New session</button>
+          <button id="back-to-results" class="button button-secondary session-button" type="button" hidden>View results</button>
+        </div>
+        <div id="session-progress" class="session-progress" hidden>
+          <div class="progress-label"><span>Progress</span><span id="progress-text"></span></div>
+          <progress id="progress" value="0" max="10" aria-label="Questions submitted"></progress>
+        </div>
+        <details id="navigator-panel" class="navigator" open hidden>
+          <summary>Question navigator</summary>
+          <div id="question-nav" class="question-nav" aria-label="Review questions"></div>
+        </details>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
